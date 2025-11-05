@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practitioner Dashboard | PanchakarmaCare+</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <h2>Practitioner Dashboard</h2>
+    <a href="index.html" class="back">← Back to Home</a>
+  </header>
+
+  <main>
+    <!-- Cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Today's Appointments</h3>
+        <p id="appointmentsCount">0 Scheduled</p>
+      </div>
+      <div class="card">
+        <h3>Active Patients</h3>
+        <p>58 Total</p>
+      </div>
+      <div class="card">
+        <h3>Pending Reports</h3>
+        <p>7 To Review</p>
+      </div>
+    </section>
+
+    
+
+
+    <!-- Table -->
+    <section class="table-section">
+      <div class="table-header">
+        <h3>Upcoming Sessions</h3>
+        <button id="addSessionBtn">+ Add Session</button>
+      </div>
+      <input 
+  type="text" 
+  id="nameSearch" 
+  placeholder="Search by patient name..." 
+  onkeyup="searchByName()" 
+  style="width: 100%; padding: 0.6rem; margin-bottom: 1rem; border: 1px solid #cde7c6; border-radius: 6px; background-color: #f6fff5; color: #1a3c1a;"
+>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Therapy</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="sessionTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Popup Form -->
+  <div id="popupForm" class="popup">
+    <div class="popup-content">
+      <span id="closePopup">&times;</span>
+      <h3>Add New Therapy Session</h3>
+
+      <label>Patient Name:</label>
+      <input type="text" id="patientName" placeholder="Enter patient name">
+
+      <label>Therapy Type:</label>
+      <select id="therapyType">
+        <option value="">-- Select Therapy --</option>
+        <option value="Abhyanga">Abhyanga (Oil Massage)</option>
+        <option value="Shirodhara">Shirodhara (Oil Pouring on Forehead)</option>
+        <option value="Vamana">Vamana (Therapeutic Emesis)</option>
+        <option value="Virechana">Virechana (Purgation Therapy)</option>
+        <option value="Basti">Basti (Medicated Enema)</option>
+        <option value="Nasya">Nasya (Nasal Administration)</option>
+        <option value="Raktamokshana">Raktamokshana (Bloodletting)</option>
+        <option value="Pizhichil">Pizhichil (Oil Bath Therapy)</option>
+        <option value="Udvartana">Udvartana (Herbal Powder Massage)</option>
+        <option value="Netra Tarpana">Netra Tarpana (Eye Rejuvenation)</option>
+      </select>
+
+      <label>Date:</label>
+      <input type="date" id="therapyDate">
+
+      <label>Status:</label>
+      <select id="therapyStatus">
+        <option value="upcoming">Upcoming</option>
+        <option value="ongoing">Ongoing</option>
+        <option value="completed">Completed</option>
+      </select>
+
+      <button id="saveSessionBtn">Save Session</button>
+    </div>
+  </div>
+
+  <!-- Analytics & Reports (Standalone Card) -->
+<section class="dashboard-analytics">
+  <h2>📈 Patient Analytics & Reports</h2>
+
+  <div class="analytics-wrapper">
+    <div class="chart-box">
+      <h3>Therapy Distribution</h3>
+      <canvas id="therapyChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Patient Improvement Overview</h3>
+      <canvas id="progressChart"></canvas>
+    </div>
+  </div>
+
+  <div class="report-box">
+    <h3>Detailed Reports</h3>
+    <table id="patientReport">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Therapy</th>
+          <th>Sessions</th>
+          <th>Feedback</th>
+          <th>Improvement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Ananya Sharma</td><td>Abhyanga</td><td>5/8</td><td>4.6⭐</td><td>75%</td></tr>
+        <tr><td>Rohit Verma</td><td>Shirodhara</td><td>3/6</td><td>4.2⭐</td><td>60%</td></tr>
+        <tr><td>Priya Mehta</td><td>Basti</td><td>4/7</td><td>4.8⭐</td><td>82%</td></tr>
+        <tr><td>Arjun Singh</td><td>Virechana</td><td>2/5</td><td>3.9⭐</td><td>55%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+  <script src="dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const therapyCtx = document.getElementById("therapyChart");
+  new Chart(therapyCtx, {
+    type: "pie",
+    data: {
+      labels: ["Abhyanga", "Shirodhara", "Basti", "Virechana"],
+      datasets: [{
+        data: [35, 25, 20, 20],
+        backgroundColor: ["#66bb6a", "#81c784", "#a5d6a7", "#c8e6c9"]
+      }]
+    },
+    options: { plugins: { legend: { position: "bottom" } } }
+  });
+
+  const progressCtx = document.getElementById("progressChart");
+  new Chart(progressCtx, {
+    type: "bar",
+    data: {
+      labels: ["Ananya", "Rohit", "Priya", "Arjun"],
+      datasets: [{
+        label: "Improvement (%)",
+        data: [75, 60, 82, 55],
+        backgroundColor: "#66bb6a"
+      }]
+    },
+    options: { scales: { y: { beginAtZero: true, max: 100 } } }
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #f6fff5; 
+  color: #1a3c1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+header {
+  background-color: #8fcf7b;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+header .logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1.2rem;
+  font-weight: 500;
+}
+
+nav a.person-icon {
+  background-color: #6cb35d;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+
+.hero {
+  background: url('https://images.unsplash.com/photo-1594312915251-48a6bcd8ff3b?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.hero-buttons {
+  margin-top: 1.5rem;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  margin: 0 0.5rem;
+  font-weight: 500;
+}
+
+.btn.primary {
+  background-color: #78c27d;
+  color: white;
+}
+
+.btn.secondary {
+  background-color: white;
+  color: #3d773d;
+  border: 1px solid #78c27d;
+}
+
+.about, .features, .therapies {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 1rem auto;
+  font-size: 1rem;
+}
+
+.feature-grid, .therapy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0 2rem;
+}
+
+.feature-card, .therapy-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-left: 5px solid #8fcf7b;
+}
+.therapy-card {
+  background-color: #e8f5e9;
+  border: 1px solid #b2dfdb;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.therapy-card:hover {
+  transform: translateY(-5px);
+}
+
+.therapy-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.therapy-card.active .therapy-details {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.therapy-card.active {
+  background-color: #d0f0d4;
+  border-color: #81c784;
+}
+
+
+footer {
+  background-color: #8fcf7b;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.contact {
+  background-color: #e8f5e9;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+  font-size: 2em;
+}
+
+.contact p {
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.contact-info, .contact-form {
+  background: #f9fff8;
+  border: 1px solid #b2dfdb;
+  border-radius: 12px;
+  padding: 25px;
+  width: 320px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.contact-info h3 {
+  color: #1b5e20;
+  margin-top: 15px;
+}
+
+.contact-info p {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.contact-form h3 {
+  color: #1b5e20;
+  margin-bottom: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #66bb6a;
+}
+
+.contact-form button {
+  background-color: #81c784;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #66bb6a;
+}
+
+.form-message {
+  margin-top: 10px;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+footer {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  border-top: 2px solid #a5d6a7;
+}
+
+.features {
+  background-color: #f1f8f2;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.features h2 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+  font-size: 2em;
+}
+
+.feature-intro {
+  color: #444;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.feature-category {
+  margin-bottom: 60px;
+}
+
+.feature-category h3 {
+  color: #1b5e20;
+  font-size: 1.4em;
+  margin-bottom: 25px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.feature-card {
+  background-color: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  background-color: #d7f3d8;
+  border-color: #81c784;
+}
+
+.feature-card h4 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.about-section {
+  background-color: #f1f8f2;
+  padding: 60px 20px;
+  color: #333;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.about-content h2 {
+  color: #1b5e20;
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.about-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.photo-gallery-container {
+  text-align: center;
+}
+
+.photo-gallery-container h3 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+
+
+.photo-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+}
+
+.photo-gallery img {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.photo-gallery img:hover {
+  transform: scale(1.05);
+}
